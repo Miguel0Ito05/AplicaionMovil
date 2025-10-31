@@ -50,7 +50,7 @@ Actualmente la app cuenta con las pantallas principales funcionales y un diseño
 
 ### Restructuracion ![Restructuracion](assets/screenshots/retrusturacion/retrusturacion.png) 
 
-### Uso de API ![uso_de_api](assets/screenshots/retrusturacion/uso de api.png) 
+### Uso de API ![uso_de_api](assets/screenshots/retrusturacion/usodeapi.png) 
 
 ### Uso de Clave ![clave](assets/screenshots/retrusturacion/clave.png)
 
@@ -58,7 +58,7 @@ Actualmente la app cuenta con las pantallas principales funcionales y un diseño
 
 ### Pantalla de Home ![home](assets/screenshots/retrusturacion/home.png) 
 
-### Pantalla de Boton1 ![boton1](assets/screenshots/boton1.png) 
+### Pantalla de Boton1 ![boton1](assets/screenshots/retrusturacion/boton1.png) 
 
 
 
