@@ -1,17 +1,19 @@
-import 'package:aplicacionmovil/widgets/clave.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
+import 'package:aplicacionmovil/widgets/clave.dart';
 
-class Boton1 extends StatefulWidget {
-  const Boton1({super.key});
+class Opcionvehiculo2 extends StatefulWidget {
+  final String idVehiculo;
+
+  const Opcionvehiculo2({super.key, required this.idVehiculo});
 
   @override
-  State<Boton1> createState() => _Boton1State();
+  State<Opcionvehiculo2> createState() => _Opcionvehiculo2State();
 }
 
-class _Boton1State extends State<Boton1> {
-  List<dynamic> vehiculos = [];
+class _Opcionvehiculo2State extends State<Opcionvehiculo2> {
+  Map<String, dynamic>? vehiculo;
   bool loading = true;
   bool conectado = false;
   String mensajeError = '';
@@ -19,37 +21,30 @@ class _Boton1State extends State<Boton1> {
   @override
   void initState() {
     super.initState();
-    fetchVehiculos();
+    fetchDetalleVehiculo();
   }
 
-  Future<void> fetchVehiculos() async {
+  Future<void> fetchDetalleVehiculo() async {
     setState(() {
       loading = true;
       mensajeError = '';
     });
 
     try {
-      debugPrint(
-        "📡 Consultando vehículos con perfil_id=${PerfilSesion.perfilId}",
-      );
-
       final url = Uri.parse(
-        "http://apirecoleccion.gonzaloandreslucio.com/api/vehiculos?perfil_id=${PerfilSesion.perfilId}",
+        "http://apirecoleccion.gonzaloandreslucio.com/api/vehiculos/${widget.idVehiculo}?perfil_id=${PerfilSesion.perfilId}",
       );
 
       final response = await http.get(url);
 
       if (response.statusCode == 200) {
-        //
         final data = json.decode(response.body);
         setState(() {
-          vehiculos = data["data"];
-
+          vehiculo = data;
           conectado = true;
           loading = false;
         });
       } else {
-        //  API respondió pero con error
         setState(() {
           conectado = false;
           loading = false;
@@ -58,7 +53,6 @@ class _Boton1State extends State<Boton1> {
         });
       }
     } catch (e) {
-      // Error de red o conexión
       setState(() {
         conectado = false;
         loading = false;
@@ -72,13 +66,12 @@ class _Boton1State extends State<Boton1> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Listado de Vehículos"),
+        title: const Text("Detalle del Vehículo"),
         backgroundColor: const Color.fromARGB(255, 5, 218, 111),
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),
-            onPressed: fetchVehiculos,
-            tooltip: "Actualizar lista",
+            onPressed: fetchDetalleVehiculo,
           ),
         ],
       ),
@@ -98,7 +91,7 @@ class _Boton1State extends State<Boton1> {
                   ),
                   const SizedBox(height: 15),
                   ElevatedButton(
-                    onPressed: fetchVehiculos,
+                    onPressed: fetchDetalleVehiculo,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.green,
                     ),
@@ -107,13 +100,8 @@ class _Boton1State extends State<Boton1> {
                 ],
               ),
             )
-          : vehiculos.isEmpty
-          ? const Center(
-              child: Text(
-                "No hay vehículos registrados.",
-                style: TextStyle(fontSize: 16),
-              ),
-            )
+          : vehiculo == null
+          ? const Center(child: Text("Sin datos disponibles"))
           : Column(
               children: [
                 Container(
@@ -127,32 +115,32 @@ class _Boton1State extends State<Boton1> {
                   ),
                 ),
                 Expanded(
-                  child: ListView.builder(
-                    itemCount: vehiculos.length,
-                    itemBuilder: (context, index) {
-                      final v = vehiculos[index];
-                      return Card(
-                        color: const Color.fromARGB(255, 230, 255, 240),
-                        margin: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 6,
-                        ),
-                        child: ListTile(
-                          leading: const Icon(
-                            Icons.directions_car,
-                            color: Colors.black,
-                          ),
-                          title: Text(
-                            "${v['marca']} - ${v['placa']}",
-                            style: const TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 16,
+                  child: Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: Card(
+                      color: const Color.fromARGB(255, 230, 255, 240),
+                      elevation: 4,
+                      child: Padding(
+                        padding: const EdgeInsets.all(16.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "🚗 ${vehiculo!['marca']}",
+                              style: const TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
-                          ),
-                          subtitle: Text("Modelo: ${v['modelo']}"),
+                            const SizedBox(height: 10),
+                            Text("Modelo: ${vehiculo!['modelo']}"),
+                            Text("Matricula: ${vehiculo!['placa']}"),
+
+                            const Divider(height: 25),
+                          ],
                         ),
-                      );
-                    },
+                      ),
+                    ),
                   ),
                 ),
               ],

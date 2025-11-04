@@ -1,5 +1,5 @@
-import 'package:aplicacionmovil/pages/boton1/Boton1.dart';
-import 'package:aplicacionmovil/pages/boton2/Boton2.dart';
+import 'package:aplicacionmovil/pages/boton1/VehiculoMenu.dart';
+import 'package:aplicacionmovil/pages/boton2/RutasMenu.dart';
 import 'package:aplicacionmovil/pages/boton3/Boton3.dart';
 import 'package:flutter/material.dart';
 
@@ -26,12 +26,14 @@ class HomePage extends StatelessWidget {
               ),
               const SizedBox(height: 40),
 
-              // ✅ Opción 1 - Vehículos
+              //  Opción 1 - Vehículos
               ElevatedButton(
                 onPressed: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => const Boton1()),
+                    MaterialPageRoute(
+                      builder: (context) => const VehiculoMenu(),
+                    ),
                   );
                 },
                 style: ElevatedButton.styleFrom(
@@ -43,12 +45,12 @@ class HomePage extends StatelessWidget {
               ),
               const SizedBox(height: 20),
 
-              // ✅ Opción 2 - Otra función (ejemplo)
+              //  Opción 2 -  función Rutas
               ElevatedButton(
                 onPressed: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => const Boton2()),
+                    MaterialPageRoute(builder: (context) => const RutasMenu()),
                   );
                 },
                 style: ElevatedButton.styleFrom(
@@ -56,7 +58,7 @@ class HomePage extends StatelessWidget {
                   foregroundColor: Colors.black,
                   minimumSize: const Size(double.infinity, 50),
                 ),
-                child: const Text('Conductores'),
+                child: const Text('Rutas'),
               ),
               const SizedBox(height: 20),
 
