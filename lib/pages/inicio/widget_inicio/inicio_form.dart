@@ -38,13 +38,12 @@ class InicioForm extends StatelessWidget {
                 },
               ),
             ),*/
-
             const Text(
               "BIENVENIDOS",
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 20),
-
+            /*
             // Botón Iniciar sesión
             SizedBox(
               width: double.infinity,
@@ -89,7 +88,7 @@ class InicioForm extends StatelessWidget {
                 child: const Text("Registrarse"),
               ),
             ),
-
+*/
             const SizedBox(height: 20),
 
             SizedBox(
@@ -106,7 +105,7 @@ class InicioForm extends StatelessWidget {
                   ),
                   padding: const EdgeInsets.symmetric(vertical: 15),
                 ),
-                child: const Text("Usar la aplicación sin registrarme"),
+                child: const Text("Ver mapa de la ciudad"),
               ),
             ),
           ],
