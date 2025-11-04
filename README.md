@@ -9,13 +9,12 @@
 
 ## 📝 Descripción del Proyecto
 Este proyecto es una aplicación móvil desarrollada en **Flutter** como parte del curso universitario.  
-Su objetivo principal es implementar pantallas básicas de autenticación y navegación, con un diseño adaptable a cualquier dispositivo.  
+Su objetivo principal es implementar pantallas básicas de navegación, con un diseño adaptable a cualquier dispositivo.  
 
 ---
 
 ## 🚀 Funcionalidades Implementadas
-- ✅ **Ventanas principales:** Inicio, Registro, Login y Home.  
-- ✅ **Opción para cerrar el registro**, permitiendo que los usuarios omitan esta pantalla si no desean registrarse.  
+- ✅ **Ventanas principales:** Inicio, boton1 y Home.    
 - ✅ **Diseño responsivo**, asegurando que la aplicación se adapte correctamente a distintos tamaños de pantalla.  
 - ✅ **Widgets globales reutilizables**, que mejoran la lógica, el mantenimiento y la consistencia del diseño de la app.  
 
@@ -49,13 +48,19 @@ Actualmente la app cuenta con las pantallas principales funcionales y un diseño
 
 ## 📸 Capturas
 
-### Pantalla de Inicio ![Inicio](assets/screenshots/inicio.png) 
+### Restructuracion ![Restructuracion](assets/screenshots/retrusturacion/retrusturacion.png) 
 
-### Pantalla de Login ![Login](assets/screenshots/login.png) 
+### Uso de API ![uso_de_api](assets/screenshots/retrusturacion/usodeapi.png) 
 
-### Pantalla de registro ![Registro](assets/screenshots/registro.png) 
+### Uso de Clave ![clave](assets/screenshots/retrusturacion/clave.png)
 
-### Pantalla de home ![Home](assets/screenshots/home.png)
+### Pantalla de Inicio ![Inicio](assets/screenshots/retrusturacion/inicio.png) 
+
+### Pantalla de Home ![home](assets/screenshots/retrusturacion/home.png) 
+
+### Pantalla de Boton1 ![boton1](assets/screenshots/retrusturacion/boton1.png) 
+
+
 
 ---
 
@@ -65,11 +70,13 @@ Actualmente la app cuenta con las pantallas principales funcionales y un diseño
 lib/
 ├── main.dart
 ├── pages/
-│   ├── login
-│   ├── register
+│   ├── boton1
+│   ├── boton2
+│   ├── boton3
 │   ├── home
 │   └── inicio
 └── widgets/
     ├── buttons
+    ├── clave
     ├── custom_text
     └── auth_card
