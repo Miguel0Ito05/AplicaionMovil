@@ -1,97 +1,5 @@
-/*import 'package:flutter/material.dart';
-
-class RutasPage extends StatelessWidget {
-  const RutasPage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final List<Map<String, dynamic>> rutas = [
-      {
-        'nombre': 'Ruta 1 - Barrio El Jorge',
-        'coordenadas': [
-          {'lat': 3.8801, 'lng': -77.0311},
-          {'lat': 3.8830, 'lng': -77.0300},
-          {'lat': 3.8855, 'lng': -77.0280},
-        ],
-      },
-      {
-        'nombre': 'Ruta 2 - Cascajal',
-        'coordenadas': [
-          {'lat': 3.8801, 'lng': -77.0311},
-          {'lat': 3.8780, 'lng': -77.0335},
-          {'lat': 3.8755, 'lng': -77.0355},
-        ],
-      },
-      {
-        'nombre': 'Ruta 3 - Juan XXIII',
-        'coordenadas': [
-          {'lat': 3.8801, 'lng': -77.0311},
-          {'lat': 3.8822, 'lng': -77.0340},
-          {'lat': 3.8840, 'lng': -77.0360},
-        ],
-      },
-    ];
-
-    return Scaffold(
-      appBar: AppBar(title: const Text('Rutas de recolección'), actions: []),
-
-      body: Column(
-        children: [
-          // ✅ Botón en el lado izquierdo
-          Align(
-            alignment: Alignment.centerRight,
-            child: Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: ElevatedButton.icon(
-                /*onPressed: () {
-                  Navigator.pushNamed(context, '/adminRutas');
-                },*/
-                onPressed: () async {
-                  final nuevaRuta = await Navigator.pushNamed(
-                    context,
-                    '/adminRutas',
-                  );
-
-                  if (nuevaRuta != null) {
-                    rutas.add(nuevaRuta as Map<String, dynamic>);
-                  }
-                  (context as Element).reassemble();
-                },
-
-                icon: const Icon(Icons.add_location_alt),
-                label: const Text("Administrar rutas"),
-                style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
-              ),
-            ),
-          ),
-
-          const Divider(),
-
-          // ✅ Lista de rutas
-          Expanded(
-            child: ListView.builder(
-              itemCount: rutas.length,
-              itemBuilder: (context, index) {
-                final ruta = rutas[index];
-                return ListTile(
-                  leading: const Icon(Icons.route, color: Colors.green),
-                  title: Text(ruta['nombre']),
-                  trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-                  onTap: () {
-                    Navigator.pop(context, ruta['coordenadas']);
-                  },
-                );
-              },
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-*/
-
 import 'package:flutter/material.dart';
+import '../api/api_service.dart';
 
 class RutasPage extends StatefulWidget {
   const RutasPage({super.key});
@@ -101,86 +9,126 @@ class RutasPage extends StatefulWidget {
 }
 
 class _RutasPageState extends State<RutasPage> {
-  List<Map<String, dynamic>> rutas = [
-    {
-      'nombre': 'Ruta 1 - Barrio El Jorge',
-      'coordenadas': [
-        {'lat': 3.8801, 'lng': -77.0311},
-        {'lat': 3.8830, 'lng': -77.0300},
-        {'lat': 3.8855, 'lng': -77.0280},
-      ],
-    },
-    {
-      'nombre': 'Ruta 2 - Cascajal',
-      'coordenadas': [
-        {'lat': 3.8801, 'lng': -77.0311},
-        {'lat': 3.8780, 'lng': -77.0335},
-        {'lat': 3.8755, 'lng': -77.0355},
-      ],
-    },
-    {
-      'nombre': 'Ruta 3 - Juan XXIII',
-      'coordenadas': [
-        {'lat': 3.8801, 'lng': -77.0311},
-        {'lat': 3.8822, 'lng': -77.0340},
-        {'lat': 3.8840, 'lng': -77.0360},
-      ],
-    },
-  ];
+  List<dynamic> rutas = [];
+  bool cargando = true;
+
+  @override
+  void initState() {
+    super.initState();
+    cargarRutas();
+  }
+
+  Future<void> cargarRutas() async {
+    final data = await ApiService.obtenerRutas();
+    setState(() {
+      rutas = data;
+      cargando = false;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Rutas de recolección')),
+      appBar: AppBar(
+        title: const Text("Gestión de Rutas"),
+        centerTitle: true,
+        backgroundColor: const Color.fromARGB(255, 5, 218, 111),
+      ),
+      body: cargando
+          ? const Center(child: CircularProgressIndicator())
+          : Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                children: [
+                  ElevatedButton.icon(
+                    onPressed: () async {
+                      final nuevaRuta = await Navigator.pushNamed(
+                        context,
+                        '/adminRutas',
+                      );
 
-      body: Column(
-        children: [
-          // ✅ Botón "Administrar rutas"
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Padding(
-              padding: const EdgeInsets.all(10),
-              child: ElevatedButton.icon(
-                onPressed: () async {
-                  final nuevaRuta = await Navigator.pushNamed(
-                    context,
-                    '/adminRutas',
-                  );
-
-                  if (nuevaRuta != null) {
-                    setState(() {
-                      rutas.add(nuevaRuta as Map<String, dynamic>);
-                    });
-                  }
-                },
-                icon: const Icon(Icons.add_location_alt),
-                label: const Text("Administrar rutas"),
-                style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
+                      if (nuevaRuta != null) {
+                        cargarRutas();
+                      }
+                    },
+                    icon: const Icon(Icons.add_location_alt),
+                    label: const Text(
+                      "Crear nueva ruta",
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color.fromARGB(255, 5, 218, 111),
+                      foregroundColor: Colors.black,
+                      minimumSize: const Size(double.infinity, 50),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 30),
+                  Expanded(
+                    child: rutas.isEmpty
+                        ? const Center(
+                            child: Text(
+                              "No hay rutas registradas aún.",
+                              style: TextStyle(
+                                fontSize: 16,
+                                color: Colors.grey,
+                              ),
+                            ),
+                          )
+                        : ListView.builder(
+                            itemCount: rutas.length,
+                            itemBuilder: (context, index) {
+                              final ruta = rutas[index];
+                              return Card(
+                                margin: const EdgeInsets.symmetric(vertical: 8),
+                                elevation: 2,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: ListTile(
+                                  leading: const Icon(
+                                    Icons.route,
+                                    color: Color.fromARGB(255, 5, 218, 111),
+                                  ),
+                                  title: Text(
+                                    ruta['nombre_ruta'] ?? 'Ruta sin nombre',
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 16,
+                                    ),
+                                  ),
+                                  subtitle: Text(
+                                    "Creada el: ${ruta['created_at'] ?? '-'}",
+                                    style: const TextStyle(
+                                      fontSize: 13,
+                                      color: Colors.grey,
+                                    ),
+                                  ),
+                                  trailing: const Icon(
+                                    Icons.arrow_forward_ios,
+                                    size: 16,
+                                    color: Colors.black54,
+                                  ),
+                                  onTap: () {
+                                    Navigator.pushNamed(
+                                      context,
+                                      '/mapaRuta',
+                                      arguments: ruta,
+                                    );
+                                  },
+                                ),
+                              );
+                            },
+                          ),
+                  ),
+                ],
               ),
             ),
-          ),
-
-          const Divider(),
-          
-          // ✅ Listado dinámico de rutas
-          Expanded(
-            child: ListView.builder(
-              itemCount: rutas.length,
-              itemBuilder: (context, index) {
-                final ruta = rutas[index];
-                return ListTile(
-                  leading: const Icon(Icons.route, color: Colors.green),
-                  title: Text(ruta['nombre']),
-                  trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-                  onTap: () {
-                    Navigator.pop(context, ruta['coordenadas']);
-                  },
-                );
-              },
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

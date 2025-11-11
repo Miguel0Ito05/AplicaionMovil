@@ -1,5 +1,3 @@
-// Lógica y validaciones del formulario de registro
-
 import 'package:flutter/material.dart';
 import 'registro_design.dart';
 
